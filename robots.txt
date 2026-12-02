@@ -1,0 +1,3 @@
+User-agent: *
+Allow: /
+Sitemap: https://bk0381669-max.github.io/dainik-rongdhonu/sitemap.xml
