@@ -275,6 +275,57 @@
         border-top:1px dashed var(--line);margin-top:14px;padding:16px 0 6px;color:var(--ink-soft);font-size:.95rem;
       }
       footer .fineprint{padding:8px 0 26px;color:var(--ink-faint);font-size:.85rem;display:flex;gap:10px;flex-wrap:wrap}
+
+      /* ---------- আমাদের সম্পর্কে (footer info) ---------- */
+      .flabel{font-weight:700}
+      footer .about-list a{color:var(--accent);text-decoration:none;font-weight:600}
+      footer .about-list a:hover{text-decoration:underline}
+      .page-btns{display:flex;flex-wrap:wrap;gap:10px;margin:24px 0 2px}
+      .page-btn{
+        border:0;border-radius:10px;color:#ffffff;font-weight:700;font-size:.98rem;
+        padding:11px 18px;box-shadow:var(--shadow);line-height:1.3;
+      }
+      .page-btn.dark{color:#26221a}
+      .page-btn:hover{filter:brightness(1.07)}
+      .page-btn:focus-visible{outline:3px solid var(--ink);outline-offset:2px}
+      .social-wrap{margin:22px 0 2px;text-align:center}
+      .social-wrap h3{margin:0 0 12px;font-size:1.05rem}
+      .soc-row{display:flex;gap:12px;justify-content:center;flex-wrap:wrap}
+      .soc-btn{
+        width:48px;height:48px;border-radius:50%;display:inline-flex;align-items:center;justify-content:center;
+        color:#ffffff;box-shadow:var(--shadow);text-decoration:none;
+      }
+      .soc-btn:hover{filter:brightness(1.1)}
+      .soc-btn:focus-visible{outline:3px solid var(--ink);outline-offset:2px}
+      .soc-btn svg{width:24px;height:24px;fill:#ffffff}
+
+      /* ---------- info pages ---------- */
+      .member-list{display:grid;gap:10px}
+      .member-item{background:var(--surface);border:1px solid var(--line);border-radius:12px;padding:13px 16px;box-shadow:var(--shadow)}
+      .member-item .mn{font-weight:700;font-size:1.05rem}
+      .member-item .mr{color:var(--ink-soft);font-size:.92rem}
+      .album-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:14px}
+      @media (max-width:700px){.album-grid{grid-template-columns:repeat(2,1fr)}}
+      .album-item{margin:0;background:var(--surface);border:1px solid var(--line);border-radius:12px;overflow:hidden;box-shadow:var(--shadow)}
+      .album-item img{width:100%;aspect-ratio:4/3;object-fit:cover}
+      .album-item figcaption{padding:9px 12px;font-size:.92rem;color:var(--ink-soft)}
+      .info-text p{font-size:1.05rem;line-height:1.85;margin:0 0 16px}
+
+      /* ---------- bangla converter ---------- */
+      .conv-modes{display:inline-flex;border:1.5px solid var(--brand);border-radius:999px;overflow:hidden;background:var(--surface);margin-bottom:14px;flex-wrap:wrap}
+      .conv-modes button{border:0;background:transparent;color:var(--brand);padding:7px 16px;font-weight:700;font-size:.95rem;line-height:1.2}
+      .conv-modes button[aria-pressed="true"]{background:var(--brand);color:var(--brand-ink)}
+      .conv-modes button:focus-visible{outline:3px solid var(--r-yellow);outline-offset:-3px}
+      .conv-area{
+        width:100%;border:1.5px solid var(--line);border-radius:12px;background:var(--surface);color:var(--ink);
+        padding:13px 15px;font:inherit;font-size:1.02rem;line-height:1.6;resize:vertical;
+      }
+      .conv-area:focus{outline:2px solid var(--brand);outline-offset:1px;border-color:transparent}
+      .conv-actions{display:flex;gap:10px;flex-wrap:wrap;align-items:center;margin:14px 0}
+      .conv-go{border:0;border-radius:999px;background:#8e24aa;color:#ffffff;font-weight:700;padding:9px 22px}
+      .conv-alt{border:1.5px solid var(--line);border-radius:999px;background:var(--surface);color:var(--ink);font-weight:700;padding:8px 18px}
+      .conv-alt:hover{border-color:var(--brand)}
+      .conv-msg{color:var(--r-green);font-weight:700;font-size:.92rem}
     </style>
   </head>
   <body>
@@ -355,6 +406,35 @@
           <div class="grid" id="moreGrid" style="grid-template-columns:1fr"></div>
         </div>
       </section>
+
+      <!-- INFO PAGE VIEW (পথচলা / পরিবার / প্রতিনিধি / অ্যালবাম / শর্তাবলি) -->
+      <section class="view" id="viewInfo" hidden>
+        <div class="reader" style="max-width:860px">
+          <button type="button" class="back-btn" id="infoBack"></button>
+          <div class="sec-head"><h2 id="infoTitle"></h2><span class="bar" id="infoBar"></span></div>
+          <div id="infoBody"></div>
+        </div>
+      </section>
+
+      <!-- BANGLA CONVERTER VIEW -->
+      <section class="view" id="viewConv" hidden>
+        <div class="reader" style="max-width:760px">
+          <button type="button" class="back-btn" id="convBack"></button>
+          <div class="sec-head"><h2 id="convTitle"></h2><span class="bar" id="convBar"></span></div>
+          <div class="conv-modes" role="group" aria-label="Converter mode">
+            <button type="button" id="convModeR" aria-pressed="true"></button>
+            <button type="button" id="convModeB" aria-pressed="false"></button>
+          </div>
+          <textarea class="conv-area" id="convIn" rows="5"></textarea>
+          <div class="conv-actions">
+            <button type="button" class="conv-go" id="convGo"></button>
+            <button type="button" class="conv-alt" id="convCopy"></button>
+            <button type="button" class="conv-alt" id="convShare"></button>
+            <span class="conv-msg" id="convMsg" role="status"></span>
+          </div>
+          <textarea class="conv-area" id="convOut" rows="5" readonly></textarea>
+        </div>
+      </section>
     </main>
 
     <footer>
@@ -366,16 +446,25 @@
           </div>
           <div>
             <h3 id="footOfficeTitle"></h3>
-            <ul>
+            <ul class="about-list">
               <li id="footEditor"></li>
+              <li id="footPublisher" hidden></li>
+              <li id="footJoint" hidden></li>
               <li id="footHq"></li>
               <li id="footPhone" hidden></li>
+              <li id="footAdPhone" hidden></li>
+              <li id="footEmail" hidden></li>
             </ul>
           </div>
           <div>
             <h3 id="footCatsTitle"></h3>
             <ul id="footCats"></ul>
           </div>
+        </div>
+        <div class="page-btns" id="pageBtns"></div>
+        <div class="social-wrap" id="socialWrap" hidden>
+          <h3 id="followTitle"></h3>
+          <div class="soc-row" id="socRow"></div>
         </div>
         <p class="note" id="footNote"></p>
         <div class="fineprint">
@@ -426,7 +515,21 @@
         about:'সারা বাংলাদেশ ও বিশ্বের খবর, বাংলা ও ইংরেজি দুই ভাষায়।',
         note:'নমুনা খবর দিয়ে শুরু হয়েছে — আসল খবর অ্যাপ থেকে প্রকাশ হলে এখানে দেখা যাবে।',
         copy:'© ২০২৬ রংধনু 24', slogan:'সাত রঙে সত্যের খবর',
-        allNews:'সব খবর'
+        allNews:'সব খবর',
+        aboutUs:'আমাদের সম্পর্কে', publisherLabel:'প্রকাশক', jointLabel:'যুগ্ম সম্পাদক',
+        addressLabel:'ঠিকানা', adLabel:'বিজ্ঞাপন', emailLabel:'ই-মেইল', followUs:'আমাদের অনুসরণ করুন',
+        pgJourney:'আমাদের পথচলা', pgFamily:'কাগজ পরিবার', pgDistrict:'প্রতিনিধিদের তথ্য',
+        pgOnline:'অন-লাইন প্রতিনিধিদের তথ্য', pgAlbum:'স্মৃতির অ্যালবাম', pgTerms:'শর্তাবলি ও নীতিমালা',
+        pgConverter:'বাংলা কনভার্টার',
+        notAdded:'এই বিভাগের লেখা এখনো যোগ করা হয়নি।',
+        albumEmpty:'এই অ্যালবামে এখনো কোনো ছবি যোগ করা হয়নি।',
+        noInfo:'এই বিভাগে এখনো কোনো তথ্য যোগ করা হয়নি।',
+        roleEditor:'সম্পাদক', roleAdmin:'অ্যাডমিন', roleReporter:'রিপোর্টার', roleMember:'সদস্য',
+        convR2B:'রোমান → বাংলা', convB2R:'বাংলা → রোমান',
+        convPhR:'এখানে রোমান হরফে লিখুন, যেমন: ami bangladesh',
+        convPhB:'এখানে বাংলা লিখুন, যেমন: আমি বাংলাদেশ',
+        convOutPh:'রূপান্তরিত লেখা এখানে দেখা যাবে',
+        convBtn:'রূপান্তর করুন', convCopy:'কপি করুন', convShare:'শেয়ার করুন', convCopied:'কপি হয়েছে ✓'
       },
       en: {
         home:'Home', latest:'Latest News', lead:'Top Story', sample:'Sample',
@@ -440,7 +543,21 @@
         about:'news from across Bangladesh and the world, in Bengali and English.',
         note:'This site has started with sample news — real news published from the app will appear here.',
         copy:'© 2026 Rongdhonu 24', slogan:'Truth in seven colours',
-        allNews:'All News'
+        allNews:'All News',
+        aboutUs:'About Us', publisherLabel:'Publisher', jointLabel:'Joint Editor',
+        addressLabel:'Address', adLabel:'Advertisement', emailLabel:'E-mail', followUs:'Follow Us',
+        pgJourney:'Our Journey', pgFamily:'Paper Family', pgDistrict:'District Representatives',
+        pgOnline:'Online Representatives', pgAlbum:'Memory Album', pgTerms:'Terms & Policies',
+        pgConverter:'Bangla Converter',
+        notAdded:'The text for this section has not been added yet.',
+        albumEmpty:'No photos have been added to this album yet.',
+        noInfo:'No information has been added to this section yet.',
+        roleEditor:'Editor', roleAdmin:'Admin', roleReporter:'Reporter', roleMember:'Member',
+        convR2B:'Roman → Bangla', convB2R:'Bangla → Roman',
+        convPhR:'Type in Roman letters, e.g. ami bangladesh',
+        convPhB:'Type in Bangla, e.g. আমি বাংলাদেশ',
+        convOutPh:'Converted text will appear here',
+        convBtn:'Convert', convCopy:'Copy', convShare:'Share', convCopied:'Copied ✓'
       }
     };
 
@@ -540,8 +657,11 @@
       bn: { name:'রংধনু 24', tagline:'সাত রঙে সত্যের খবর', hq:'কাওরান বাজার, ঢাকা-১২১৫', editor:'আব্দুল্লাহ আল নোমান' },
       en: { name:'Rongdhonu 24', tagline:'Truth in seven colours', hq:'Kawran Bazar, Dhaka-1215', editor:'Abdullah Al Noman' }
     };
-    var serverOrg = null;    // {name,nameEn,tagline,taglineEn,hq,phone}
+    var serverOrg = null;    // {name,nameEn,tagline,taglineEn,hq,phone,publisher,jointEditor,adPhone,email,journey,terms,album,social}
     var serverEditor = null; // {name,nameEn}
+    /* গোপনীয়তা: সদস্যদের শুধু এই ফিল্ডগুলোই রাখা হয় — ছবি, ফোন, NID,
+       পাসওয়ার্ড-হ্যাশ এই পাতায় কখনো পড়া বা দেখানো হয় না। */
+    var serverMembers = [];  // {id,name,nameEn,role,designation,designationEn,repType}
     function cleanStr(v){ return typeof v === 'string' ? v.trim() : ''; }
     function orgNameFor(l){
       if (serverOrg){
@@ -572,23 +692,65 @@
       var changed = false;
       if (data && data.org && typeof data.org === 'object'){
         var o = data.org;
+        var social = null;
+        if (o.social && typeof o.social === 'object'){
+          var skeys = ['facebook','youtube','instagram','twitter','linkedin'];
+          var sobj = {};
+          for (var si=0; si<skeys.length; si++){
+            var sv = cleanStr(o.social[skeys[si]]);
+            if (sv && sv.indexOf('http://') !== 0 && sv.indexOf('https://') !== 0) sv = 'https://' + sv;
+            if (sv) sobj[skeys[si]] = sv;
+          }
+          if (Object.keys(sobj).length) social = sobj;
+        }
+        var album = [];
+        if (Array.isArray(o.album)){
+          for (var ai=0; ai<o.album.length; ai++){
+            var it = o.album[ai];
+            if (typeof it === 'string'){ if (it) album.push({ src: it, caption: '' }); }
+            else if (it && typeof it === 'object'){
+              var asrc = cleanStr(it.photo) || cleanStr(it.image) || cleanStr(it.src) || cleanStr(it.url);
+              if (asrc) album.push({ src: asrc, caption: cleanStr(it.caption) || cleanStr(it.title) });
+            }
+          }
+        }
         serverOrg = {
           name: cleanStr(o.name), nameEn: cleanStr(o.nameEn),
           tagline: cleanStr(o.tagline), taglineEn: cleanStr(o.taglineEn),
-          hq: cleanStr(o.hq), phone: cleanStr(o.phone)
+          hq: cleanStr(o.hq), phone: cleanStr(o.phone),
+          publisher: cleanStr(o.publisher), jointEditor: cleanStr(o.jointEditor),
+          adPhone: cleanStr(o.adPhone), email: cleanStr(o.email),
+          journey: typeof o.journey === 'string' ? o.journey : '',
+          terms: typeof o.terms === 'string' ? o.terms : '',
+          album: album, social: social
         };
         var edBn = cleanStr(o.editorName) || cleanStr(o.editorBn) || cleanStr(o.editor);
         var edEn = cleanStr(o.editorNameEn) || cleanStr(o.editorEn);
         if (edBn || edEn) serverEditor = { name: edBn || edEn, nameEn: edEn || edBn };
         changed = true;
       }
-      if (!serverEditor && data && Array.isArray(data.members)){
-        for (var i=0;i<data.members.length;i++){
-          var m = data.members[i];
-          if (m && (m.role === 'editor' || m.id === 'm-editor')){
-            var mn = cleanStr(m.name), mne = cleanStr(m.nameEn);
-            if (mn || mne){ serverEditor = { name: mn || mne, nameEn: mne || mn }; changed = true; }
-            break;
+      if (data && Array.isArray(data.members)){
+        serverMembers = [];
+        for (var mi=0; mi<data.members.length; mi++){
+          var mm = data.members[mi];
+          if (!mm || typeof mm !== 'object') continue;
+          serverMembers.push({
+            id: cleanStr(mm.id),
+            name: cleanStr(mm.name), nameEn: cleanStr(mm.nameEn),
+            role: cleanStr(mm.role),
+            designation: cleanStr(mm.designation), designationEn: cleanStr(mm.designationEn),
+            repType: cleanStr(mm.repType)
+          });
+        }
+        if (serverMembers.length) changed = true;
+        if (!serverEditor){
+          for (var i=0;i<data.members.length;i++){
+            var m = data.members[i];
+            if (m && (m.role === 'editor' || m.id === 'm-editor')){
+              var mn = cleanStr(m.name), mne = cleanStr(m.nameEn);
+              if (mn || mne){ serverEditor = { name: mn || mne, nameEn: mne || mn }; changed = true; }
+              break;
+            }
           }
         }
       }
@@ -598,10 +760,30 @@
     /* ---------- state ---------- */
     var lang = 'bn';
     var articles = SAMPLES.slice();
-    var currentView = 'home';      // home | list | article
+    var currentView = 'home';      // home | list | article | info | converter
     var currentCat = null;         // category id when in list view
     var currentQuery = '';
     var currentArticleId = null;
+    var currentInfo = null;        // info page key when in info view
+    var convMode = 'r2b';          // r2b = রোমান → বাংলা, b2r = বাংলা → রোমান
+
+    /* ফুটারের ৭টি রঙিন পাতা-বোতাম: [key, রঙ, গাঢ় লেখা?, UI label key] */
+    var PAGE_BTNS = [
+      ['journey',   '#e53935', false, 'pgJourney'],
+      ['family',    '#fb8c00', false, 'pgFamily'],
+      ['district',  '#fdd835', true,  'pgDistrict'],
+      ['online',    '#43a047', false, 'pgOnline'],
+      ['album',     '#1e88e5', false, 'pgAlbum'],
+      ['terms',     '#5e35b1', false, 'pgTerms'],
+      ['converter', '#8e24aa', false, 'pgConverter']
+    ];
+    var SOCIAL_DEFS = [
+      { key:'facebook',  label:'Facebook',  bg:'#1877f2', svg:'<path d="M24 12.073c0-6.627-5.373-12-12-12s-12 5.373-12 12c0 5.99 4.388 10.954 10.125 11.854v-8.385H7.078v-3.47h3.047V9.43c0-3.007 1.792-4.669 4.533-4.669 1.312 0 2.686.235 2.686.235v2.953H15.83c-1.491 0-1.956.925-1.956 1.874v2.25h3.328l-.532 3.47h-2.796v8.385C19.612 23.027 24 18.062 24 12.073z"/>' },
+      { key:'youtube',   label:'YouTube',   bg:'#ff0000', svg:'<path d="M23.498 6.186a3.016 3.016 0 0 0-2.122-2.136C19.505 3.545 12 3.545 12 3.545s-7.505 0-9.377.505A3.017 3.017 0 0 0 .502 6.186C0 8.07 0 12 0 12s0 3.93.502 5.814a3.016 3.016 0 0 0 2.122 2.136c1.871.505 9.376.505 9.376.505s7.505 0 9.377-.505a3.015 3.015 0 0 0 2.122-2.136C24 15.93 24 12 24 12s0-3.93-.502-5.814zM9.545 15.568V8.432L15.818 12l-6.273 3.568z"/>' },
+      { key:'instagram', label:'Instagram', bg:'linear-gradient(45deg,#f58529,#dd2a7b,#8134af)', svg:'<rect x="3" y="3" width="18" height="18" rx="5" fill="none" stroke="#ffffff" stroke-width="2"/><circle cx="12" cy="12" r="4" fill="none" stroke="#ffffff" stroke-width="2"/><circle cx="17.3" cy="6.7" r="1.4"/>' },
+      { key:'twitter',   label:'Twitter',   bg:'#1da1f2', svg:'<path d="M23.953 4.57a10 10 0 0 1-2.825.775 4.958 4.958 0 0 0 2.163-2.723c-.951.555-2.005.959-3.127 1.184a4.92 4.92 0 0 0-8.384 4.482C7.69 8.095 4.067 6.13 1.64 3.162a4.822 4.822 0 0 0-.666 2.475c0 1.71.87 3.213 2.188 4.096a4.904 4.904 0 0 1-2.228-.616v.06a4.923 4.923 0 0 0 3.946 4.827 4.996 4.996 0 0 1-2.212.085 4.936 4.936 0 0 0 4.604 3.417 9.867 9.867 0 0 1-6.102 2.105c-.39 0-.779-.023-1.17-.067a13.995 13.995 0 0 0 7.557 2.209c9.053 0 13.998-7.496 13.998-13.985 0-.21 0-.42-.015-.63A9.935 9.935 0 0 0 24 4.59l-.047-.02z"/>' },
+      { key:'linkedin',  label:'LinkedIn',  bg:'#0a66c2', svg:'<path d="M20.447 20.452h-3.554v-5.569c0-1.328-.027-3.037-1.852-3.037-1.853 0-2.136 1.445-2.136 2.939v5.667H9.351V9h3.414v1.561h.046c.477-.9 1.637-1.85 3.37-1.85 3.601 0 4.267 2.37 4.267 5.455v6.286zM5.337 7.433c-1.144 0-2.063-.926-2.063-2.065 0-1.138.92-2.063 2.063-2.063 1.14 0 2.064.925 2.064 2.063 0 1.139-.925 2.065-2.064 2.065zm1.782 13.019H3.555V9h3.564v11.452zM22.225 0H1.771C.792 0 0 .774 0 1.729v20.542C0 23.227.792 24 1.771 24h20.451C23.2 24 24 23.227 24 22.271V1.729C24 .774 23.2 0 22.222 0h.003z"/>' }
+    ];
 
     function t(){ return UI[lang]; }
     function $(id){ return document.getElementById(id); }
@@ -617,6 +799,13 @@
     function authorOf(a){
       var name = lang==='bn' ? (a.authorBn || a.authorEn) : (a.authorEn || a.authorBn);
       return name || t().desk;
+    }
+    /* বাইলাইন: designation থাকলে "designation | নাম"; hideByline হলে একদম খালি */
+    function bylineOf(a){
+      if (a.hideByline) return '';
+      var name = authorOf(a);
+      var d = lang==='bn' ? (a.designation || a.designationEn) : (a.designationEn || a.designation);
+      return d ? (d + ' | ' + name) : name;
     }
     function fmtDate(iso){
       var d = new Date(iso);
@@ -642,6 +831,7 @@
     }
     function cardHtml(a){
       var c = catOf(a);
+      var bl = bylineOf(a);
       var photo = a.photo
         ? '<span class="ph"><img src="'+esc(a.photo)+'" alt="" loading="lazy" /></span>' : '';
       return '<button type="button" class="card" style="--cat:'+c.color+'" data-open="'+esc(a.id)+'">'
@@ -649,11 +839,14 @@
         + '<span>'+chipHtml(a)+sampleBadge(a)+'</span>'
         + '<h3>'+esc(titleOf(a))+'</h3>'
         + '<p>'+esc(exOf(a))+'</p>'
-        + '<span class="meta"><span>'+esc(authorOf(a))+'</span><span aria-hidden="true">•</span><span>'+esc(fmtDate(a.date))+'</span></span>'
+        + '<span class="meta">'
+        + (bl ? '<span>'+esc(bl)+'</span><span aria-hidden="true">•</span>' : '')
+        + '<span>'+esc(fmtDate(a.date))+'</span></span>'
         + '</button>';
     }
     function leadHtml(a){
       var c = catOf(a);
+      var bl = bylineOf(a);
       var media = a.photo
         ? '<div class="ph"><img src="'+esc(a.photo)+'" alt="" /></div>'
         : '<div class="ph"><div class="ph-fallback" style="--cat:'+c.color+'"><span>'+esc(lang==='bn'?c.bn:c.en)+'</span></div></div>';
@@ -663,7 +856,9 @@
         + '<span>'+chipHtml(a)+sampleBadge(a)+'</span>'
         + '<h2>'+esc(titleOf(a))+'</h2>'
         + '<p>'+esc(exOf(a))+'</p>'
-        + '<span class="meta" style="margin-top:12px"><span>'+esc(authorOf(a))+'</span><span aria-hidden="true">•</span><span>'+esc(fmtDate(a.date))+'</span></span>'
+        + '<span class="meta" style="margin-top:12px">'
+        + (bl ? '<span>'+esc(bl)+'</span><span aria-hidden="true">•</span>' : '')
+        + '<span>'+esc(fmtDate(a.date))+'</span></span>'
         + '</span></button>';
     }
 
@@ -673,6 +868,8 @@
       $('viewHome').hidden = name !== 'home';
       $('viewList').hidden = name !== 'list';
       $('viewArticle').hidden = name !== 'article';
+      $('viewInfo').hidden = name !== 'info';
+      $('viewConv').hidden = name !== 'converter';
       var navBtns = document.querySelectorAll('#catNav button');
       for (var i=0;i<navBtns.length;i++){
         var bid = navBtns[i].getAttribute('data-cat');
@@ -763,7 +960,9 @@
         + '<div>'+chipHtml(a)+sampleBadge(a)+'</div>'
         + '<h1>'+esc(titleOf(a))+'</h1>'
         + '<p class="standfirst">'+esc(exOf(a))+'</p>'
-        + '<div class="byline"><span><b>'+esc(authorOf(a))+'</b></span><span aria-hidden="true">•</span><span>'+esc(fmtDate(a.date))+'</span></div>'
+        + (bylineOf(a)
+            ? '<div class="byline"><span><b>'+esc(bylineOf(a))+'</b></span><span aria-hidden="true">•</span><span>'+esc(fmtDate(a.date))+'</span></div>'
+            : '<div class="byline"><span>'+esc(fmtDate(a.date))+'</span></div>')
         + photo
         + '<div class="article-body" style="--cat:'+c.color+'">'+ph+'</div>';
       $('readerBack').addEventListener('click', function(){
@@ -777,6 +976,193 @@
       $('moreGrid').innerHTML = mh || '<div class="empty">'+esc(t().catEmpty)+'</div>';
       document.querySelector('.more-head .bar').style.background = c.color;
       showView('article');
+    }
+
+    /* ---------- info pages (ফুটারের রঙিন বোতাম থেকে) ---------- */
+    function memberName(m){ return lang==='bn' ? (m.name || m.nameEn) : (m.nameEn || m.name); }
+    function memberDesig(m){ return lang==='bn' ? (m.designation || m.designationEn) : (m.designationEn || m.designation); }
+    function roleLabel(role){
+      if (role === 'editor') return t().roleEditor;
+      if (role === 'admin') return t().roleAdmin;
+      if (role === 'reporter') return t().roleReporter;
+      return t().roleMember;
+    }
+    function memberListHtml(list){
+      if (!list.length) return '<div class="empty">'+esc(t().noInfo)+'</div>';
+      var order = { editor:0, admin:1, reporter:2 };
+      var sortedM = list.slice().sort(function(x,y){
+        var ox = order[x.role] != null ? order[x.role] : 3;
+        var oy = order[y.role] != null ? order[y.role] : 3;
+        return ox - oy;
+      });
+      var h = '<div class="member-list">';
+      for (var i=0;i<sortedM.length;i++){
+        var m = sortedM[i];
+        var sub = memberDesig(m);
+        var rl = roleLabel(m.role);
+        h += '<div class="member-item"><div class="mn">'+esc(memberName(m))+'</div>'
+           + '<div class="mr">'+esc(sub ? (sub + ' · ' + rl) : rl)+'</div></div>';
+      }
+      return h + '</div>';
+    }
+    function textPageHtml(text){
+      if (!text || !text.trim()) return '<div class="empty">'+esc(t().notAdded)+'</div>';
+      var paras = text.split(/\n\s*\n/).filter(function(p){ return p.trim(); });
+      if (!paras.length) paras = [text];
+      var h = '<div class="info-text">';
+      for (var i=0;i<paras.length;i++) h += '<p>'+esc(paras[i].trim())+'</p>';
+      return h + '</div>';
+    }
+    function renderInfoPage(key){
+      var defs = {
+        journey:  ['pgJourney',  '#e53935'],
+        family:   ['pgFamily',   '#fb8c00'],
+        district: ['pgDistrict', '#c49000'],
+        online:   ['pgOnline',   '#43a047'],
+        album:    ['pgAlbum',    '#1e88e5'],
+        terms:    ['pgTerms',    '#5e35b1']
+      };
+      var def = defs[key] || defs.journey;
+      $('infoTitle').textContent = t()[def[0]];
+      $('infoBar').style.background = def[1];
+      $('infoBack').textContent = t().back;
+      var body = '';
+      if (key === 'journey') body = textPageHtml(serverOrg ? serverOrg.journey : '');
+      else if (key === 'terms') body = textPageHtml(serverOrg ? serverOrg.terms : '');
+      else if (key === 'family') body = memberListHtml(serverMembers);
+      else if (key === 'district') body = memberListHtml(serverMembers.filter(function(m){ return m.repType === 'district'; }));
+      else if (key === 'online') body = memberListHtml(serverMembers.filter(function(m){ return m.repType === 'online'; }));
+      else if (key === 'album'){
+        var alb = serverOrg ? serverOrg.album : [];
+        if (!alb.length) body = '<div class="empty">'+esc(t().albumEmpty)+'</div>';
+        else {
+          body = '<div class="album-grid">';
+          for (var i=0;i<alb.length;i++){
+            body += '<figure class="album-item"><img src="'+esc(alb[i].src)+'" alt="'+esc(alb[i].caption)+'" loading="lazy" />'
+                 + (alb[i].caption ? '<figcaption>'+esc(alb[i].caption)+'</figcaption>' : '')
+                 + '</figure>';
+          }
+          body += '</div>';
+        }
+      }
+      $('infoBody').innerHTML = body;
+    }
+    function openPage(key){
+      if (key === 'converter'){ renderConverter(); showView('converter'); return; }
+      currentInfo = key;
+      renderInfoPage(key);
+      showView('info');
+    }
+    function goHome(){
+      currentCat = null; currentQuery = ''; $('searchInput').value = '';
+      renderHome(); showView('home');
+    }
+
+    /* ---------- বাংলা কনভার্টার (অফলাইন, Avro-ধাঁচের ফোনেটিক) ---------- */
+    var AVRO_VOWELS = { /* token -> [স্বরবর্ণ, কার] */
+      'a':['আ','া'], 'i':['ই','ি'], 'I':['ঈ','ী'], 'u':['উ','ু'], 'U':['ঊ','ূ'],
+      'e':['এ','ে'], 'o':['অ',''], 'O':['ও','ো'], 'OI':['ঐ','ৈ'], 'OU':['ঔ','ৌ'],
+      'rri':['ঋ','ৃ']
+    };
+    var AVRO_CONS = {
+      'k':'ক', 'kh':'খ', 'g':'গ', 'gh':'ঘ', 'Ng':'ঙ', 'NG':'ঞ',
+      'c':'চ', 'ch':'ছ', 'j':'জ', 'jh':'ঝ',
+      'T':'ট', 'Th':'ঠ', 'D':'ড', 'Dh':'ঢ', 'N':'ণ',
+      't':'ত', 'th':'থ', 'd':'দ', 'dh':'ধ', 'n':'ন',
+      'p':'প', 'ph':'ফ', 'f':'ফ', 'b':'ব', 'bh':'ভ', 'v':'ভ', 'm':'ম',
+      'z':'য', 'r':'র', 'l':'ল', 'sh':'শ', 'Sh':'ষ', 's':'স', 'h':'হ',
+      'R':'ড়', 'Rh':'ঢ়', 'y':'য়', 'x':'ক্স', 'kkh':'ক্ষ', 'gg':'জ্ঞ'
+    };
+    function romanToBangla(input){
+      var out = '', i = 0, prevCons = false;
+      var digits = '০১২৩৪৫৬৭৮৯';
+      while (i < input.length){
+        var tok = null, kind = null, val = null;
+        for (var len = 3; len >= 1; len--){
+          var sub = input.substr(i, len);
+          if (Object.prototype.hasOwnProperty.call(AVRO_VOWELS, sub)){ tok = sub; kind = 'v'; val = AVRO_VOWELS[sub]; break; }
+          if (Object.prototype.hasOwnProperty.call(AVRO_CONS, sub)){ tok = sub; kind = 'c'; val = AVRO_CONS[sub]; break; }
+          if (sub === 'ng'){ tok = sub; kind = 'ng'; val = 'ং'; break; }
+        }
+        if (tok){
+          if (kind === 'v'){
+            out += prevCons ? val[1] : val[0];
+            prevCons = false;
+          } else if (kind === 'ng'){
+            out += 'ং';
+            prevCons = false;
+          } else {
+            if (prevCons) out += (tok === 'y') ? '্য' : '্' + val;
+            else out += val;
+            prevCons = true;
+          }
+          i += tok.length;
+          continue;
+        }
+        var ch = input[i];
+        if (ch >= '0' && ch <= '9'){ out += digits[+ch]; prevCons = false; i++; continue; }
+        if (ch === '^'){ out += 'ঁ'; i++; continue; }
+        out += ch;
+        prevCons = false;
+        i++;
+      }
+      return out;
+    }
+    var BN2R_VOWEL = {'অ':'o','আ':'a','ই':'i','ঈ':'I','উ':'u','ঊ':'U','ঋ':'rri','এ':'e','ঐ':'OI','ও':'O','ঔ':'OU'};
+    var BN2R_KAR = {'া':'a','ি':'i','ী':'I','ু':'u','ূ':'U','ৃ':'rri','ে':'e','ৈ':'OI','ো':'O','ৌ':'OU'};
+    var BN2R_CONS = {'ক':'k','খ':'kh','গ':'g','ঘ':'gh','ঙ':'Ng','চ':'c','ছ':'ch','জ':'j','ঝ':'jh','ট':'T','ঠ':'Th','ড':'D','ঢ':'Dh','ণ':'N','ত':'t','থ':'th','দ':'d','ধ':'dh','ন':'n','প':'p','ফ':'ph','ব':'b','ভ':'bh','ম':'m','য':'z','র':'r','ল':'l','শ':'sh','ষ':'Sh','স':'s','হ':'h','ড়':'R','ঢ়':'Rh','য়':'y','ৎ':'t'};
+    var BN2R_DIGIT = {'০':'0','১':'1','২':'2','৩':'3','৪':'4','৫':'5','৬':'6','৭':'7','৮':'8','৯':'9'};
+    function banglaToRoman(s){
+      function isCons(c){ return Object.prototype.hasOwnProperty.call(BN2R_CONS, c); }
+      function inherentNext(nx){ return !!nx && (isCons(nx) || nx === 'ং' || nx === 'ঃ'); }
+      var out = '', i = 0;
+      while (i < s.length){
+        var ch = s[i];
+        if (ch === 'ক' && s[i+1] === '্' && s[i+2] === 'ষ'){
+          out += 'kkh'; i += 3;
+          if (inherentNext(s[i])) out += 'o';
+          continue;
+        }
+        if (ch === 'জ' && s[i+1] === '্' && s[i+2] === 'ঞ'){
+          out += 'gg'; i += 3;
+          if (inherentNext(s[i])) out += 'o';
+          continue;
+        }
+        if (BN2R_VOWEL[ch]){ out += BN2R_VOWEL[ch]; i++; continue; }
+        if (BN2R_KAR[ch]){ out += BN2R_KAR[ch]; i++; continue; }
+        if (ch === 'ং'){ out += 'ng'; i++; continue; }
+        if (ch === 'ঃ'){ out += ':'; i++; continue; }
+        if (ch === 'ঁ'){ out += '^'; i++; continue; }
+        if (BN2R_DIGIT[ch]){ out += BN2R_DIGIT[ch]; i++; continue; }
+        if (ch === '।'){ out += '.'; i++; continue; }
+        if (isCons(ch)){
+          out += (ch === 'য' && s[i-1] === '্') ? 'y' : BN2R_CONS[ch];
+          if (inherentNext(s[i+1])) out += 'o';
+          i++; continue;
+        }
+        if (ch === '্' || ch === '\u200c' || ch === '\u200d'){ i++; continue; }
+        out += ch; i++;
+      }
+      return out;
+    }
+    function renderConverter(){
+      $('convTitle').textContent = t().pgConverter;
+      $('convBar').style.background = '#8e24aa';
+      $('convBack').textContent = t().back;
+      $('convModeR').textContent = t().convR2B;
+      $('convModeB').textContent = t().convB2R;
+      $('convModeR').setAttribute('aria-pressed', convMode === 'r2b' ? 'true' : 'false');
+      $('convModeB').setAttribute('aria-pressed', convMode === 'b2r' ? 'true' : 'false');
+      $('convIn').placeholder = convMode === 'r2b' ? t().convPhR : t().convPhB;
+      $('convOut').placeholder = t().convOutPh;
+      $('convGo').textContent = t().convBtn;
+      $('convCopy').textContent = t().convCopy;
+      $('convShare').textContent = t().convShare;
+    }
+    function runConvert(){
+      var v = $('convIn').value;
+      $('convOut').value = convMode === 'r2b' ? romanToBangla(v) : banglaToRoman(v);
+      $('convMsg').textContent = '';
     }
 
     /* ---------- static chrome ---------- */
@@ -822,15 +1208,44 @@
       $('catNav').innerHTML = nh;
       $('searchInput').placeholder = t().searchPh;
       $('searchBtn').textContent = t().search;
-      // footer
+      // footer — আমাদের সম্পর্কে: সব তথ্য সার্ভারের org থেকে আসে;
+      // যেটা খালি সেটা দেখানো হয় না। প্রতিটা লেবেল আলাদা রংধনু রঙে।
       $('footAboutTitle').textContent = orgNameFor(lang);
       $('footAbout').textContent = orgTaglineFor(lang) + ' — ' + t().about;
-      $('footOfficeTitle').textContent = t().officeTitle;
-      $('footEditor').textContent = t().editorLabel + ': ' + editorNameFor(lang);
-      $('footHq').textContent = t().hqLabel + ': ' + orgHqFor(lang);
-      var orgPhone = serverOrg ? serverOrg.phone : '';
-      $('footPhone').hidden = !orgPhone;
-      $('footPhone').textContent = orgPhone ? (t().phoneLabel + ': ' + orgPhone) : '';
+      $('footOfficeTitle').textContent = t().aboutUs;
+      function footLine(id, label, color, valueHtml, show){
+        var el = $(id);
+        el.hidden = !show;
+        el.innerHTML = show ? '<span class="flabel" style="color:'+color+'">'+esc(label)+':</span> ' + valueHtml : '';
+      }
+      var so = serverOrg || {};
+      footLine('footEditor', t().editorLabel, '#5e35b1', esc(editorNameFor(lang)), true);
+      footLine('footPublisher', t().publisherLabel, '#c49000', esc(so.publisher || ''), !!so.publisher);
+      footLine('footJoint', t().jointLabel, '#1e88e5', esc(so.jointEditor || ''), !!so.jointEditor);
+      footLine('footHq', t().addressLabel, '#43a047', esc(orgHqFor(lang)), true);
+      footLine('footPhone', t().phoneLabel, '#fb8c00',
+        so.phone ? '<a href="tel:'+esc(so.phone.replace(/\s+/g,''))+'">'+esc(so.phone)+'</a>' : '', !!so.phone);
+      footLine('footAdPhone', t().adLabel, '#e53935',
+        so.adPhone ? '<a href="tel:'+esc(so.adPhone.replace(/\s+/g,''))+'">'+esc(so.adPhone)+'</a>' : '', !!so.adPhone);
+      footLine('footEmail', t().emailLabel, '#8e24aa',
+        so.email ? '<a href="mailto:'+esc(so.email)+'">'+esc(so.email)+'</a>' : '', !!so.email);
+      // ৭টি রঙিন পাতা-বোতাম
+      var pb = '';
+      for (var pi=0; pi<PAGE_BTNS.length; pi++){
+        pb += '<button type="button" class="page-btn'+(PAGE_BTNS[pi][2] ? ' dark' : '')+'" style="background:'+PAGE_BTNS[pi][1]+'" data-page="'+PAGE_BTNS[pi][0]+'">'+esc(t()[PAGE_BTNS[pi][3]])+'</button>';
+      }
+      $('pageBtns').innerHTML = pb;
+      // সোশ্যাল বোতাম — শুধু যেগুলোর লিংক org.social-এ দেওয়া আছে
+      var socHtml = '';
+      if (so.social){
+        for (var si2=0; si2<SOCIAL_DEFS.length; si2++){
+          var sd = SOCIAL_DEFS[si2];
+          if (so.social[sd.key]) socHtml += '<a class="soc-btn" style="background:'+sd.bg+'" href="'+esc(so.social[sd.key])+'" target="_blank" rel="noopener" aria-label="'+sd.label+'" title="'+sd.label+'"><svg viewBox="0 0 24 24" aria-hidden="true">'+sd.svg+'</svg></a>';
+        }
+      }
+      $('socialWrap').hidden = !socHtml;
+      $('followTitle').textContent = t().followUs;
+      $('socRow').innerHTML = socHtml;
       $('footCatsTitle').textContent = t().catsTitle;
       var fh = '';
       for (var j=0;j<CATEGORIES.length;j++) fh += '<li>'+esc(lang==='bn'?CATEGORIES[j].bn:CATEGORIES[j].en)+'</li>';
@@ -844,6 +1259,8 @@
       renderChrome();
       if (currentView==='article' && currentArticleId){ renderArticle(currentArticleId); }
       else if (currentView==='list'){ renderList(); showView('list'); }
+      else if (currentView==='info' && currentInfo){ renderInfoPage(currentInfo); showView('info'); }
+      else if (currentView==='converter'){ renderConverter(); showView('converter'); }
       else { renderHome(); showView('home'); }
     }
 
@@ -855,6 +1272,8 @@
 
     /* ---------- events (delegated) ---------- */
     document.addEventListener('click', function(ev){
+      var pageEl = ev.target.closest ? ev.target.closest('[data-page]') : null;
+      if (pageEl){ openPage(pageEl.getAttribute('data-page')); return; }
       var openEl = ev.target.closest ? ev.target.closest('[data-open]') : null;
       if (openEl){ renderArticle(openEl.getAttribute('data-open')); return; }
       var catEl = ev.target.closest ? ev.target.closest('[data-cat]') : null;
@@ -879,6 +1298,33 @@
       currentQuery = $('searchInput').value.trim();
       currentCat = null;
       renderList(); showView('list');
+    });
+    $('infoBack').addEventListener('click', goHome);
+    $('convBack').addEventListener('click', goHome);
+    $('convModeR').addEventListener('click', function(){ convMode = 'r2b'; renderConverter(); runConvert(); });
+    $('convModeB').addEventListener('click', function(){ convMode = 'b2r'; renderConverter(); runConvert(); });
+    $('convIn').addEventListener('input', runConvert);
+    $('convGo').addEventListener('click', runConvert);
+    $('convCopy').addEventListener('click', function(){
+      var txt = $('convOut').value;
+      if (!txt) return;
+      function done(){ $('convMsg').textContent = t().convCopied; }
+      function fallback(){
+        $('convOut').select();
+        try { document.execCommand('copy'); } catch(e){}
+        done();
+      }
+      if (navigator.clipboard && navigator.clipboard.writeText){
+        navigator.clipboard.writeText(txt).then(done, fallback);
+      } else fallback();
+    });
+    $('convShare').addEventListener('click', function(){
+      var txt = $('convOut').value;
+      if (!txt) return;
+      if (navigator.share){ navigator.share({ text: txt }).catch(function(){}); }
+      else if (navigator.clipboard && navigator.clipboard.writeText){
+        navigator.clipboard.writeText(txt).then(function(){ $('convMsg').textContent = t().convCopied; });
+      }
     });
 
     /* ---------- live news (read-only) ---------- */
@@ -915,12 +1361,27 @@
         if (!catById(catId)) catId = 'c1';
       }
       var photo = (typeof raw.photo === 'string' && raw.photo.indexOf('data:image/') === 0) ? raw.photo : null;
+      /* বাইলাইনের designation: খবরে সরাসরি থাকলে সেটা, না হলে লেখক সদস্যের
+         designation (শুধু নাম/ভূমিকা/designation/repType-ই সদস্য থেকে নেওয়া হয়) */
+      var desig = cleanStr(raw.authorDesignation) || cleanStr(raw.designation);
+      var desigEn = cleanStr(raw.authorDesignationEn) || cleanStr(raw.designationEn);
+      if (!desig && !desigEn){
+        for (var k=0;k<serverMembers.length;k++){
+          var sm = serverMembers[k];
+          if ((raw.authorId && sm.id && sm.id === String(raw.authorId)) ||
+              (raw.authorName && (sm.name === raw.authorName || sm.nameEn === raw.authorName))){
+            desig = sm.designation; desigEn = sm.designationEn; break;
+          }
+        }
+      }
       return {
         id: String(raw.id || ''),
         cat: catId,
         sample: raw.isSample === true,
         date: raw.publishedAt || raw.updatedAt || raw.createdAt || '',
         authorBn: String(raw.authorName || ''), authorEn: String(raw.authorName || ''),
+        designation: desig, designationEn: desigEn,
+        hideByline: raw.hideByline === true,
         titleBn: String(raw.titleBn || raw.title || ''), titleEn: String(raw.titleEn || ''),
         exBn: String(raw.excerptBn || raw.excerpt || ''), exEn: String(raw.excerptEn || ''),
         bodyBn: String(raw.bodyBn || raw.body || ''), bodyEn: String(raw.bodyEn || ''),
